@@ -1,0 +1,33 @@
+{
+  "name": "clinic-booking-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-clinic appointment booking platform (dental, weight & nutrition, aesthetics) — patient mobile app, clinic dashboard and Firebase backend.",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "firebase/functions"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
+    "mobile": "npm run start --workspace @clinic/mobile"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.1"
+  },
+  "packageManager": "npm@11.21.2"
+}

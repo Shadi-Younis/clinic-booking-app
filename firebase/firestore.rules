@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// Security model
+// --------------
+// * Roles come from Firebase Auth custom claims (`role`: patient | staff | admin),
+//   set only by the `setUserRole` Cloud Function. Users can never grant themselves a role.
+// * Appointments are created, cancelled and moved between statuses ONLY by Cloud
+//   Functions (Admin SDK bypasses these rules). Clients may read, never write.
+// * Patients see only their own appointments. Free/busy time is exposed through
+//   `availability`, which contains no patient data.
+// * Everything not explicitly allowed is denied.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function role() { return signedIn() ? request.auth.token.get('role', 'patient') : null; }
+    function isStaff() { return role() in ['staff', 'admin']; }
+    function isAdmin() { return role() == 'admin'; }
+
+    match /appointments/{appointmentId} {
+      allow read: if isStaff() || (signedIn() && resource.data.patient.uid == request.auth.uid);
+      allow write: if false;
+    }
+
+    match /availability/{docId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if isAdmin()
+        && request.resource.data.keys().hasOnly(['brandName', 'openMin', 'closeMin', 'closedWeekdays', 'clinics'])
+        && request.resource.data.openMin is int
+        && request.resource.data.closeMin is int
+        && request.resource.data.openMin < request.resource.data.closeMin
+        && request.resource.data.brandName is string
+        && request.resource.data.brandName.size() <= 80;
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isStaff());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName', 'phone', 'locale', 'updatedAt'])
+        && request.resource.data.get('displayName', '').size() <= 80
+        && request.resource.data.get('locale', 'ar') in ['ar', 'he', 'en'];
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
