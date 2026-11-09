@@ -1,5 +1,5 @@
-import { DevSettings, I18nManager, Platform } from 'react-native';
-import * as Updates from 'expo-updates';
+import { reloadAppAsync } from 'expo';
+import { I18nManager, Platform } from 'react-native';
 
 /**
  * React Native fixes layout direction at startup. When the language switches
@@ -15,9 +15,10 @@ export async function applyDirection(rtl: boolean): Promise<boolean> {
   I18nManager.allowRTL(true);
   I18nManager.forceRTL(rtl);
   try {
-    await Updates.reloadAsync();
+    await reloadAppAsync('layout direction changed');
   } catch {
-    if (__DEV__) DevSettings.reload();
+    // If reloading is unavailable the new direction applies on next launch.
+    return false;
   }
   return true;
 }
