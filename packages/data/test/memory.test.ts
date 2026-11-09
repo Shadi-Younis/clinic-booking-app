@@ -52,3 +52,16 @@ describe('memory backend', () => {
     expect(mine[0]?.status).toBe('cancelled');
   });
 });
+
+describe('front desk', () => {
+  it('books on behalf of a patient as confirmed, keyed by phone, and keeps slot rules', async () => {
+    const repos = createMemoryRepositories({ catalog: DEFAULT_CATALOG });
+    const appt = await repos.staffAppointments.createDeskBooking({ ...request, startMin: 660 });
+    expect(appt.source).toBe('desk');
+    expect(appt.status).toBe('confirmed');
+    expect(appt.patient.uid).toBe('desk:0521234567');
+    await expect(repos.booking.create({ ...request, startMin: 660 })).rejects.toEqual(
+      new DataError('slot_unavailable'),
+    );
+  });
+});

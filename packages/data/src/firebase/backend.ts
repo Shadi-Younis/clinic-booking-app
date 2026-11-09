@@ -175,6 +175,16 @@ export function createFirebaseRepositories(
           throw toDataError(e);
         }
       },
+      async createDeskBooking(request: BookingRequestInput) {
+        try {
+          const res = await call<BookingRequestInput, { appointment: Appointment }>(
+            FUNCTIONS.CREATE_DESK_BOOKING,
+          )(request);
+          return res.data.appointment;
+        } catch (e) {
+          throw toDataError(e);
+        }
+      },
     },
     booking: {
       async create(request: BookingRequestInput) {

@@ -2,7 +2,7 @@
   "name": "clinic-booking-app",
   "version": "0.1.0",
   "private": true,
-  "description": "Multi-clinic appointment booking platform (dental, weight & nutrition, aesthetics) — patient mobile app, clinic dashboard and Firebase backend.",
+  "description": "Multi-clinic appointment booking platform (dental, weight & nutrition, aesthetics) \u2014 patient mobile app, clinic dashboard and Firebase backend.",
   "workspaces": [
     "packages/*",
     "apps/*",
@@ -15,7 +15,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
-    "mobile": "npm run start --workspace @clinic/mobile"
+    "mobile": "npm run start --workspace @clinic/mobile",
+    "dashboard": "npm run dev --workspace @clinic/dashboard"
   },
   "engines": {
     "node": ">=20.19"

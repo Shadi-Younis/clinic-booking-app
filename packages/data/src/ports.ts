@@ -49,6 +49,8 @@ export interface StaffAppointmentsRepository {
     onError?: (e: Error) => void,
   ): Unsubscribe;
   updateStatus(appointmentId: string, status: AppointmentStatus): Promise<void>;
+  /** Front desk books on behalf of a patient (phone call or walk-in). Staff only. */
+  createDeskBooking(request: BookingRequestInput): Promise<Appointment>;
 }
 
 export interface BookingService {
@@ -73,3 +75,6 @@ export interface Repositories {
 }
 
 export const availabilityKey = (doctorId: string, date: DateKey): string => `${doctorId}_${date}`;
+
+/** Placeholder uid for patients booked by the front desk, until they sign in with that phone. */
+export const deskPatientUid = (normalizedPhone: string): string => `desk:${normalizedPhone}`;

@@ -11,6 +11,7 @@ export const SETTINGS_DOC_ID = 'clinic';
 /** Callable Cloud Function names. */
 export const FUNCTIONS = {
   CREATE_BOOKING: 'createBooking',
+  CREATE_DESK_BOOKING: 'createDeskBooking',
   CANCEL_BOOKING: 'cancelBooking',
   UPDATE_APPOINTMENT_STATUS: 'updateAppointmentStatus',
   SET_USER_ROLE: 'setUserRole',

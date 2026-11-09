@@ -1,0 +1,26 @@
+.page {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(600px 400px at 50% 0%, var(--gold-soft), transparent 70%), var(--bg);
+}
+.card {
+  width: min(380px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.top h1 {
+  font-size: 20px;
+}

@@ -16,6 +16,7 @@ Appointment booking platform for a multi-specialty clinic — **dental**, **weig
 npx npm@11 install          # npm 11 is required (npm 10 has a workspace bug)
 npm run check               # format · lint · typecheck · tests
 npm run mobile              # start the patient app (Expo)
+npm run dashboard           # start the clinic dashboard (http://localhost:5173)
 ```
 
 The app runs **without Firebase** by default: `EXPO_PUBLIC_DATA_BACKEND=memory` gives a fully working demo backend with realistic data. To use Firebase, copy `apps/mobile/.env.example` to `apps/mobile/.env.local` and fill in the web config.
@@ -29,6 +30,16 @@ Native modules (SVG, haptics, async storage) need a **development build** rather
 - **Triage**: severe pain or swelling is flagged urgent and offered the earliest slot; safety answers are flagged for the doctor.
 - "My visits": upcoming and past appointments, cancellation with confirmation.
 - Full RTL support; language switch in the app; fonts per script.
+
+## What's in the clinic dashboard
+
+- **Today**: week strip, KPIs (visits, awaiting confirmation, clinical alerts, utilisation), filter by clinic, a live timeline per doctor with a "now" line.
+- **Awaiting confirmation** with one-click confirm/decline, and **clinical alerts** (severe pain, swelling, pregnancy, blood thinners, allergies) before the visit.
+- **Visit drawer**: patient details, tooth chart, pain scale, questionnaire answers, and only the status actions allowed for staff.
+- **Front-desk booking** for phone calls and walk-ins (confirmed immediately, safety questions still required).
+- **All visits** with search by name, phone or booking number.
+- **Settings**: clinic name, hours, days off, and on/off + duration per clinic and per treatment — applied to the patient app instantly.
+- Toast when a new booking arrives from the patient app. Staff sign-in (Firebase Auth + `staff`/`admin` role) when the Firebase backend is used.
 
 ## Modularity
 

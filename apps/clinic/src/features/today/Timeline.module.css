@@ -1,0 +1,183 @@
+.wrap {
+  overflow: auto;
+  max-height: 720px;
+  border-radius: 0 0 var(--r) var(--r);
+}
+.grid {
+  display: grid;
+  min-width: max-content;
+}
+.head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 150px;
+}
+.head b {
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  line-height: 1.25;
+}
+.head small {
+  font-size: 11px;
+  color: var(--muted);
+  display: block;
+}
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--cc);
+  background: color-mix(in srgb, var(--cc) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--cc) 22%, transparent);
+  flex: none;
+}
+.corner {
+  position: sticky;
+  top: 0;
+  inset-inline-start: 0;
+  z-index: 4;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.axis {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: var(--surface);
+  border-inline-end: 1px solid var(--line);
+}
+.axis span {
+  position: absolute;
+  inset-inline-end: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  transform: translateY(-50%);
+}
+.axis span:first-child {
+  transform: translateY(2px);
+}
+.col {
+  position: relative;
+  border-inline-end: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--line) 45%, transparent) 1px, transparent 1px);
+  background-size:
+    100% 96px,
+    100% 48px;
+}
+.closed {
+  background: repeating-linear-gradient(45deg, var(--surface-2) 0 8px, transparent 8px 16px);
+}
+.block {
+  position: absolute;
+  inset-inline: 5px;
+  border-radius: 10px;
+  padding: 5px 9px;
+  text-align: start;
+  background: color-mix(in srgb, var(--cc) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--cc) 24%, transparent);
+  border-inline-start: 3px solid var(--cc);
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.35;
+  transition: box-shadow 0.15s;
+}
+.block:hover {
+  box-shadow: var(--shadow);
+  z-index: 2;
+}
+.block b {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.block small {
+  display: block;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11.5px;
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.line b {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+}
+.pending {
+  border-style: dashed;
+  border-inline-start-style: solid;
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--warn) 7%, var(--surface)) 0 6px,
+    var(--surface) 6px 12px
+  );
+}
+.done {
+  opacity: 0.55;
+}
+.noshow {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+.arrived {
+  box-shadow: 0 0 0 2px var(--gold);
+}
+.flag {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bad);
+  flex: none;
+}
+.flash {
+  animation: flash 1.8s ease-out;
+}
+@keyframes flash {
+  30% {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 55%, transparent);
+  }
+}
+.now {
+  position: absolute;
+  inset-inline: 0;
+  height: 0;
+  border-top: 2px solid var(--bad);
+  z-index: 2;
+  pointer-events: none;
+}
+.now::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -5px;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bad);
+}

@@ -1,0 +1,95 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.head h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  min-width: 260px;
+  color: var(--muted);
+}
+.search:focus-within {
+  border-color: var(--gold);
+}
+.search input {
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  flex: 1;
+  outline: none;
+  font-size: 14px;
+  color: var(--ink);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.table th {
+  text-align: start;
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-2);
+}
+.table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+.row {
+  cursor: pointer;
+}
+.row:hover td,
+.row:focus-visible td {
+  background: var(--surface-2);
+}
+.group td {
+  background: linear-gradient(90deg, var(--gold-soft), var(--surface));
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold);
+}
+[dir='rtl'] .group td {
+  background: linear-gradient(270deg, var(--gold-soft), var(--surface));
+}
+.phone {
+  color: var(--muted);
+  font-size: 12px;
+}
+.service {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+@media (max-width: 760px) {
+  .wide,
+  .phone {
+    display: none;
+  }
+  .search {
+    min-width: 0;
+    flex: 1;
+  }
+}

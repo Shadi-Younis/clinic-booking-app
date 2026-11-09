@@ -1,0 +1,93 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(19 38 42 / 28%);
+  z-index: 20;
+  animation: fade 0.2s;
+}
+.drawer,
+.dialog {
+  position: fixed;
+  z-index: 21;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 50px rgb(19 38 42 / 20%);
+  outline: none;
+}
+.drawer {
+  top: 0;
+  bottom: 0;
+  inset-inline-end: 0;
+  width: min(440px, 100%);
+  animation: slide 0.25s ease-out;
+}
+.dialog {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, calc(100% - 24px));
+  max-height: calc(100% - 40px);
+  border-radius: 20px;
+  overflow: hidden;
+  animation: fade 0.2s;
+}
+.head {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.head::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--cc, var(--gold-grad));
+}
+.headRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.head h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px;
+}
+.foot {
+  display: flex;
+  gap: 8px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.foot > * {
+  flex: 1;
+  min-width: 120px;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes slide {
+  from {
+    transform: translateX(-30px);
+    opacity: 0.5;
+  }
+}
+[dir='ltr'] .drawer {
+  animation-name: slideR;
+}
+@keyframes slideR {
+  from {
+    transform: translateX(30px);
+    opacity: 0.5;
+  }
+}

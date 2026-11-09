@@ -1,0 +1,125 @@
+.head {
+  margin-bottom: 18px;
+}
+.head h1 {
+  font-size: 24px;
+  font-weight: 600;
+}
+.head p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: linear-gradient(135deg, var(--gold-soft), var(--surface));
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--line));
+  margin-bottom: 16px;
+  font-size: 13.5px;
+}
+.note svg {
+  color: var(--gold);
+}
+.note b {
+  font-family: var(--display);
+}
+.general {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 16px;
+}
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.module {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.moduleHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+.moduleHead::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--cc);
+}
+.moduleHead b {
+  font-family: var(--display);
+  font-weight: 600;
+  display: block;
+}
+.moduleHead small {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.badge {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--cc);
+  background: color-mix(in srgb, var(--cc) 10%, var(--surface));
+}
+.off .services {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.service {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+  font-size: 13.5px;
+}
+.service:last-child {
+  border-bottom: 0;
+}
+.service > span {
+  flex: 1;
+}
+.switch {
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--line);
+  position: relative;
+  flex: none;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  transition: inset-inline-start 0.2s;
+}
+.switch[aria-checked='true'] {
+  background: var(--primary);
+}
+.switch[aria-checked='true']::after {
+  inset-inline-start: 19px;
+}

@@ -1,4 +1,11 @@
-import type { Appointment, AppointmentStatus, Catalog, ClinicSettings } from '@clinic/core';
+import type {
+  Appointment,
+  AppointmentSource,
+  AppointmentStatus,
+  BookingRequestInput,
+  Catalog,
+  ClinicSettings,
+} from '@clinic/core';
 import {
   BookingRequestSchema,
   busyIntervals,
@@ -11,7 +18,7 @@ import {
 
 import { DataError } from '../errors';
 import type { Repositories } from '../ports';
-import { availabilityKey } from '../ports';
+import { availabilityKey, deskPatientUid } from '../ports';
 import { Emitter } from './emitter';
 import { seedAppointments } from './seed';
 
@@ -51,6 +58,53 @@ export function createMemoryRepositories(options: MemoryBackendOptions): Reposit
     fn();
     return changes.subscribe(fn);
   };
+
+  /** Shared booking path for patients and the front desk — same rules as the server. */
+  async function book(
+    input: BookingRequestInput,
+    opts: {
+      patientUid: string | ((phone: string) => string);
+      source: AppointmentSource;
+      status: AppointmentStatus;
+    },
+  ): Promise<Appointment> {
+    await delay();
+    const parsed = BookingRequestSchema.safeParse(input);
+    if (!parsed.success) throw new DataError('invalid_request', parsed.error.message);
+    const request = parsed.data;
+    const plan = planBooking(request, {
+      catalog,
+      settings,
+      busy: busyIntervals(appointments, request.doctorId, request.date),
+      now: clinicNow(),
+    });
+    if (!plan.ok) throw new DataError(plan.reason);
+    const timestamp = Date.now();
+    const patientUid =
+      typeof opts.patientUid === 'function'
+        ? opts.patientUid(request.patientPhone)
+        : opts.patientUid;
+    const appointment: Appointment = {
+      id: `mem-${timestamp.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      code: generateBookingCode(),
+      clinicId: request.clinicId,
+      serviceId: request.serviceId,
+      doctorId: request.doctorId,
+      date: request.date,
+      startMin: request.startMin,
+      durationMin: plan.durationMin,
+      status: opts.status,
+      patient: { uid: patientUid, name: request.patientName, phone: request.patientPhone },
+      intake: request.intake,
+      note: request.note,
+      flags: plan.flags,
+      source: opts.source,
+      createdAt: timestamp,
+      updatedAt: timestamp,
+    };
+    commit([...appointments, appointment]);
+    return appointment;
+  }
 
   return {
     backend: 'memory',
@@ -94,42 +148,12 @@ export function createMemoryRepositories(options: MemoryBackendOptions): Reposit
           appointments.map((a) => (a.id === id ? { ...a, status, updatedAt: Date.now() } : a)),
         );
       },
+      // Desk bookings are confirmed immediately; the patient is identified by phone.
+      createDeskBooking: (input) =>
+        book(input, { patientUid: deskPatientUid, source: 'desk', status: 'confirmed' }),
     },
     booking: {
-      async create(input) {
-        await delay();
-        const parsed = BookingRequestSchema.safeParse(input);
-        if (!parsed.success) throw new DataError('invalid_request', parsed.error.message);
-        const request = parsed.data;
-        const plan = planBooking(request, {
-          catalog,
-          settings,
-          busy: busyIntervals(appointments, request.doctorId, request.date),
-          now: clinicNow(),
-        });
-        if (!plan.ok) throw new DataError(plan.reason);
-        const timestamp = Date.now();
-        const appointment: Appointment = {
-          id: `mem-${timestamp.toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
-          code: generateBookingCode(),
-          clinicId: request.clinicId,
-          serviceId: request.serviceId,
-          doctorId: request.doctorId,
-          date: request.date,
-          startMin: request.startMin,
-          durationMin: plan.durationMin,
-          status: 'pending',
-          patient: { uid, name: request.patientName, phone: request.patientPhone },
-          intake: request.intake,
-          note: request.note,
-          flags: plan.flags,
-          source: 'app',
-          createdAt: timestamp,
-          updatedAt: timestamp,
-        };
-        commit([...appointments, appointment]);
-        return appointment;
-      },
+      create: (input) => book(input, { patientUid: uid, source: 'app', status: 'pending' }),
       async cancel(id) {
         await delay();
         const current = appointments.find((a) => a.id === id);

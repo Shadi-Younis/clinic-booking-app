@@ -17,20 +17,27 @@ import { readBusy, writeBusy } from './availability';
 import { catalog, db, loadSettings, reject, requireAuth, requireStaff } from './context';
 
 /**
- * createBooking — validates with the same schema and rules the app uses,
+ * Writes a booking: validates with the same schema and rules the app uses,
  * then writes the appointment and the doctor's availability in one
- * transaction. Two patients racing for the same slot: one wins, the other
+ * transaction. Two requests racing for the same slot: one wins, the other
  * gets `slot_unavailable`.
  */
-export const createBooking = onCall(async (request) => {
-  const { uid } = requireAuth(request);
-  const parsed = BookingRequestSchema.safeParse(request.data);
+async function writeBooking(
+  data: unknown,
+  who: {
+    patientUid: (phone: string) => string;
+    source: 'app' | 'desk';
+    status: AppointmentStatus;
+    bookedBy: string;
+  },
+) {
+  const parsed = BookingRequestSchema.safeParse(data);
   if (!parsed.success) throw reject('invalid_request', 'invalid-argument');
   const booking = parsed.data;
   const settings = await loadSettings();
   const ref = db().collection(COLLECTIONS.APPOINTMENTS).doc();
 
-  const appointment = await db().runTransaction(async (tx) => {
+  return db().runTransaction(async (tx) => {
     const busy = await readBusy(tx, booking.doctorId, booking.date);
     const plan = planBooking(booking, { catalog, settings, busy, now: clinicNow() });
     if (!plan.ok) throw reject(plan.reason);
@@ -44,12 +51,17 @@ export const createBooking = onCall(async (request) => {
       date: booking.date,
       startMin: booking.startMin,
       durationMin: plan.durationMin,
-      status: 'pending' as AppointmentStatus,
-      patient: { uid, name: booking.patientName, phone: booking.patientPhone },
+      status: who.status,
+      patient: {
+        uid: who.patientUid(booking.patientPhone),
+        name: booking.patientName,
+        phone: booking.patientPhone,
+      },
       intake: booking.intake,
       note: booking.note,
       flags: plan.flags,
-      source: 'app' as const,
+      source: who.source,
+      bookedBy: who.bookedBy,
       createdAt: now,
       updatedAt: now,
     };
@@ -64,7 +76,29 @@ export const createBooking = onCall(async (request) => {
     );
     return { id: ref.id, ...doc };
   });
+}
 
+/** createBooking — a signed-in patient books for themselves; the clinic confirms. */
+export const createBooking = onCall(async (request) => {
+  const { uid } = requireAuth(request);
+  const appointment = await writeBooking(request.data, {
+    patientUid: () => uid,
+    source: 'app',
+    status: 'pending',
+    bookedBy: uid,
+  });
+  return { appointment };
+});
+
+/** createDeskBooking — staff book a phone call or walk-in; confirmed immediately. */
+export const createDeskBooking = onCall(async (request) => {
+  const { uid } = requireStaff(request);
+  const appointment = await writeBooking(request.data, {
+    patientUid: (phone) => `desk:${phone}`,
+    source: 'desk',
+    status: 'confirmed',
+    bookedBy: uid,
+  });
   return { appointment };
 });
 
