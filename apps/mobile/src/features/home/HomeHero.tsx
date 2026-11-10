@@ -8,6 +8,7 @@ import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { ClinicBadge } from '@/components/ClinicBadge';
 import { Icon } from '@/components/icons/Icon';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { Logo } from '@/components/Logo';
 import { AppText, StatusPill } from '@/components/ui';
 import { useData } from '@/data/RepositoriesProvider';
 import { useClinicNow } from '@/hooks/useClinicNow';
@@ -54,11 +55,7 @@ export function HomeHero({
     <View style={styles.hero}>
       <Ornament />
       <View style={styles.top}>
-        <View style={styles.mono}>
-          <AppText variant="heading" color={colors.gold}>
-            {f.l(brand.name).charAt(0)}
-          </AppText>
-        </View>
+        <Logo size={40} />
         <View style={styles.brandText}>
           <AppText variant="heading">{f.l(brand.name)}</AppText>
           <AppText variant="micro" color={colors.muted}>
@@ -147,16 +144,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.sm + 2,
     marginBottom: spacing.xl,
-  },
-  mono: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.goldLight,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   brandText: { flex: 1 },
   eyebrow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

@@ -51,6 +51,14 @@ Native modules (SVG, haptics, async storage) need a **development build** rather
 | Change a business rule (lead time, horizon, triage threshold…)           | `packages/core/src/constants/`                                                                                                       |
 | Swap the backend                                                         | `packages/data` — screens only use the ports                                                                                         |
 
+## Sharing a demo
+
+- `npm run demo` writes two self-contained files to `demo/` (patient app and clinic dashboard) that open in any browser without a server — handy to send to a clinic.
+- The **Demo site** workflow publishes the same two pages to GitHub Pages (enable Pages with source "GitHub Actions" first).
+- Every push that touches the app builds an installable Android APK, attached to the `android-preview` release.
+
+Logo sources are in `docs/brand/`; the mark's geometry lives in `packages/core/src/constants/brand.ts`.
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — layers, data model, booking flow

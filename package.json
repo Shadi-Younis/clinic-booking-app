@@ -16,7 +16,8 @@
     "format:check": "prettier --check .",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test",
     "mobile": "npm run start --workspace @clinic/mobile",
-    "dashboard": "npm run dev --workspace @clinic/dashboard"
+    "dashboard": "npm run dev --workspace @clinic/dashboard",
+    "demo": "node scripts/build-demo-html.mjs"
   },
   "engines": {
     "node": ">=20.19"

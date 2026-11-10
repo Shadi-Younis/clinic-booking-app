@@ -42,3 +42,4 @@ GoogleService-Info.plist
 Thumbs.db
 .idea/
 npm-debug.log*
+demo/

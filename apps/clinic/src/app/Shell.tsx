@@ -3,6 +3,7 @@ import type { PropsWithChildren, ReactNode } from 'react';
 import type { IconName } from '@/components/Icon';
 import { Icon } from '@/components/Icon';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
+import { Logo } from '@/components/Logo';
 import { useData } from '@/data/DataProvider';
 import { useFormat, useSettings } from '@/hooks/useClinic';
 import type { AnyKey } from '@/i18n/I18nProvider';
@@ -41,7 +42,7 @@ export function Shell({
     <div className={styles.app}>
       <header className={styles.topbar}>
         <div className={styles.brand}>
-          <div className={styles.mono}>{brand.charAt(0)}</div>
+          <Logo />
           <div>
             <b>{brand}</b>
             <small>{t('appTitle')}</small>
