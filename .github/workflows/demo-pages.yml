@@ -37,6 +37,9 @@ jobs:
           mkdir site
           cp demo/mira-patient-app.html site/index.html
           cp demo/mira-clinic-dashboard.html site/dashboard.html
+          # Home-screen icon and app name when the patient app is added to a phone's home screen.
+          cp docs/brand/web/* site/
+          sed -i 's#</head>#<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="\#123A3F"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ميرا كلينك"></head>#' site/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
